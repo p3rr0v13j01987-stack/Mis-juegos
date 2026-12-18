@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Juegos - Rifa & Bingo</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:#0f1115;color:#fff;min-height:100vh;padding:20px;padding-bottom:40px}
+  .wrap{max-width:480px;margin:0 auto}
+  header{text-align:center;padding:28px 10px 18px}
+  header .logo{font-size:48px}
+  header h1{font-size:28px;line-height:1.1}
+  header h1 span{color:#25D366}
+  header p{color:#aab0bb;margin-top:8px;font-size:14px}
+  .search{margin:16px 0;background:#1a1e26;border:1px solid #2a2f3a;border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center}
+  .search input{background:transparent;border:0;outline:0;color:#fff;width:100%;font-size:16px}
+  h2{font-size:16px;margin:22px 0 12px;display:flex;align-items:center;gap:8px;color:#e8eaf0}
+  h2 small{background:#232834;color:#aab0bb;padding:3px 8px;border-radius:20px;font-size:11px;margin-left:auto}
+  .card{background:#1a1e26;border:1px solid #2a2f3a;border-radius:18px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+  .icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+  .rifa .icon{background:#1e3a2e}
+  .dardos .icon{background:#3a2410}
+  .bingo .icon{background:#2e1e3a}
+  .info{flex:1;min-width:0}
+  .info b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .info span{font-size:12px;color:#aab0bb}
+  .btn{background:#25D366;color:#06120a;text-decoration:none;font-weight:800;padding:11px 16px;border-radius:12px;font-size:14px;white-space:nowrap}
+  .bingo .btn{background:#a855f7;color:#fff}
+  .dardos .btn{background:#f59e0b;color:#000}
+  footer{text-align:center;color:#666;font-size:12px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🎱</div>
+    <h1>MIS <span>JUEGOS</span></h1>
+    <p>Todo en un sitio. Pulsa y a jugar.</p>
+  </header>
+
+  <label class="search">🔍 <input id="buscador" placeholder="Buscar juego..." oninput="filtrar()"></label>
+
+  <div id="lista">
+    <h2>🎟️ Rifas <small>3 juegos</small></h2>
+
+    <div class="card rifa" data-nombre="rifa wasab 2 rifa por wasap">
+      <div class="icon">🎟️</div>
+      <div class="info"><b>Rifa Wasab 2</b><span>Rifa por Wasap • V2</span></div>
+      <a class="btn" href="https://p3rr0v13j01987-stack.github.io/rifa-wasab-2/" target="_blank">Abrir →</a>
+    </div>
+
+    <div class="card rifa" data-nombre="rifa por wasap">
+      <div class="icon">💬</div>
+      <div class="info"><b>Rifa por Wasap</b><span>Rifa clásica</span></div>
+      <a class="btn" href="https://p3rr0v13j01987-stack.github.io/rifa-por-wasap/" target="_blank">Abrir →</a>
+    </div>
+
+    <div class="card rifa" data-nombre="rifa wasab 3">
+      <div class="icon">🎁</div>
+      <div class="info"><b>Rifa Wasab 3</b><span>Rifa por Wasap • V3</span></div>
+      <a class="btn" href="https://p3rr0v13j01987-stack.github.io/rifa-wasab-3/" target="_blank">Abrir →</a>
+    </div>
+
+    <h2>🎯 Dardos <small>1 juego</small></h2>
+
+    <div class="card dardos" data-nombre="rifa dardos v1">
+      <div class="icon">🎯</div>
+      <div class="info"><b>Rifa Dardos V1</b><span>Dardos • Rifa</span></div>
+      <a class="btn" href="https://p3rr0v13j01987-stack.github.io/RIFA-DARDOS-V1/" target="_blank">Abrir →</a>
+    </div>
+
+    <h2>🎱 Bingo <small>1 juego</small></h2>
+
+    <div class="card bingo" data-nombre="bingo">
+      <div class="icon">🎱</div>
+      <div class="info"><b>Bingo</b><span>Bingo en vivo</span></div>
+      <a class="btn" href="https://p3rr0v13j01987-stack.github.io/Bingo/" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  <footer>Hecho para móvil • Guarda esta web en favoritos</footer>
+</div>
+
+<script>
+function filtrar(){
+  let q = document.getElementById('buscador').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = c.dataset.nombre.includes(q) ? 'flex' : 'none';
+  });
+}
+</script>
+</body>
+</html>
